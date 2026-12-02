@@ -1,208 +1,362 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>โปรไฟล์ - ธันวา พะเนตรัมย์</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* --- Global Styles --- */
-        * {
-            box-sizing: border-box; /* ช่วยให้การจัดการ layout ง่ายขึ้น */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="เว็บไซต์แนะนำประวัติส่วนตัว ประวัติการศึกษา ทักษะ ผลงาน และกิจกรรม" />
+  <title>Resume | ธันวา พะเนตรัมย์</title>
+  <style>
+:root {
+  --navy: #2e505a;
+  --sage: #a1bdb4;
+  --sage-dark: #91afa5;
+  --sidebar: #f0f0f0;
+  --ink: #303438;
+  --muted: #9eb6ae;
+  --paper: #ffffff;
+  --page-width: 1180px;
+}
 
-        body {
-            font-family: 'Sarabun', sans-serif;
-            background-color: #f4f7f6; /* เปลี่ยนสีพื้นหลังเล็กน้อย */
-            margin: 0;
-            padding: 20px;
-            color: #333;
-            line-height: 1.6;
-        }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #e8edeb;
+  color: var(--ink);
+  font-family: "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
+  line-height: 1.65;
+}
 
-        /* --- Container --- */
-        .profile-container {
-            max-width: 700px;
-            background: #ffffff;
-            margin: 40px auto;
-            padding: 40px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border-radius: 12px;
-        }
+a { color: inherit; }
+.resume-page {
+  width: min(100%, var(--page-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 35.5% 64.5%;
+  background: var(--paper);
+  box-shadow: 0 12px 42px rgba(29, 57, 62, .12);
+}
 
-        /* --- Profile Header --- */
-        .profile-header {
-            text-align: center;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 30px;
-            margin-bottom: 30px;
-        }
+/* Left column */
+.sidebar {
+  position: relative;
+  min-width: 0;
+  background: var(--sidebar);
+  isolation: isolate;
+}
+.sidebar-top {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 154px;
+  background: var(--navy);
+}
+.profile-photo {
+  position: relative;
+  width: min(56%, 230px);
+  aspect-ratio: 1 / 1.12;
+  margin: 68px 0 0 22%;
+  overflow: hidden;
+  background: linear-gradient(#ccecff 0%, #edfaff 72%, #d5ebf3 100%);
+  box-shadow: 0 3px 8px rgba(0,0,0,.06);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.photo-sky { position: absolute; inset: 0; }
+.cloud {
+  position: absolute;
+  display: block;
+  background: #fff;
+  border-radius: 50px;
+  height: 22px;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud-one { width: 84px; top: 19%; left: 29%; }
+.cloud-one::before { width: 37px; height: 37px; left: 15px; }
+.cloud-one::after { width: 47px; height: 47px; left: 34px; }
+.cloud-two { width: 42px; top: 29%; left: 17%; transform: scale(.65); opacity: .92; }
+.cloud-two::before { width: 30px; height: 30px; left: 7px; }
+.cloud-two::after { width: 27px; height: 27px; left: 24px; }
+.cloud-three { width: 28px; top: 25%; right: 13%; transform: scale(.5); opacity: .8; }
+.cloud-three::before { width: 30px; height: 30px; left: 4px; }
+.cloud-three::after { width: 25px; height: 25px; left: 18px; }
+.photo-hill { position: absolute; left: -8%; width: 118%; border-radius: 48% 52% 0 0 / 25% 35% 0 0; }
+.hill-back { height: 27%; bottom: 13%; background: #b7d77b; transform: rotate(5deg); }
+.hill-front { height: 22%; bottom: -4%; background: #8ca900; transform: rotate(-3deg); }
+.photo-label {
+  position: absolute;
+  z-index: 2;
+  top: 39%;
+  left: 0;
+  width: 100%;
+  color: #111;
+  text-align: center;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 500;
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
+}
+.sidebar-content { padding: 32px 11% 54px 18%; }
+.short-rule { width: 38%; height: 2px; margin: 0 0 48px; background: #afbfba; }
+.side-section { margin: 0 0 72px; }
+.side-section h2, .content-section h2, .contact-band h2 {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: clamp(22px, 2.2vw, 27px);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.personal-details { margin: 0; }
+.personal-details div { display: flex; flex-wrap: wrap; gap: 5px; }
+.personal-details dt, .personal-details dd { margin: 0; }
+.personal-details dt { white-space: nowrap; }
+.side-section ul { margin: 0; padding-left: 22px; }
+.side-section li { padding-left: 3px; margin: 0 0 3px; }
+.skills-section { margin-bottom: 0; }
 
-        img.profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #fff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-bottom: 15px;
-        }
+/* Right column */
+.main-content { min-width: 0; background: var(--paper); }
+.hero {
+  min-height: 262px;
+  display: flex;
+  align-items: center;
+  background: var(--navy);
+  color: #f8fbfa;
+  padding: 36px 8.5% 34px;
+}
+.hero-inner { width: 100%; position: relative; }
+.eyebrow {
+  margin: 0 0 5px;
+  color: rgba(255,255,255,.7);
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 4.1vw, 53px);
+  line-height: 1.12;
+  letter-spacing: .025em;
+  font-weight: 600;
+}
+.name-english { margin: 2px 0 13px; font-size: 17px; letter-spacing: .08em; }
+.study-line, .university-line { margin: 0; font-size: clamp(17px, 2vw, 23px); line-height: 1.65; }
+.print-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.print-button:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
+.print-button:focus-visible, a:focus-visible { outline: 3px solid #d7ed8e; outline-offset: 3px; }
 
-        h1.profile-name {
-            margin: 10px 0 5px 0;
-            font-size: 2.2rem; /* 1rem = 16px */
-            color: #2c3e50;
-            font-weight: 700;
-        }
+.contact-band {
+  min-height: 241px;
+  display: flex;
+  align-items: center;
+  padding: 34px 8.5%;
+  background: var(--sage);
+  color: #fff;
+}
+.contact-band h2 { color: #fff; margin-bottom: 12px; }
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li { display: flex; align-items: baseline; gap: 11px; margin: 1px 0; }
+.contact-list a { text-decoration: none; }
+.contact-list a:hover { text-decoration: underline; }
+.contact-icon { width: 17px; flex: 0 0 17px; text-align: center; font-weight: 700; }
+.main-sections { padding: 64px 8.5% 18px; }
+.content-section { margin: 0 0 116px; }
+.content-section h2 { margin-bottom: 20px; }
+.section-intro { margin: 0 0 25px; font-weight: 500; }
+.project-list, .activities-section ul { margin: 0; padding-left: 30px; }
+.project-list li, .activities-section li { padding-left: 3px; margin: 3px 0; }
+.project-name { display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
+.project-note { display: block; padding-left: 1px; color: #7a8280; font-size: 13px; }
+.activities-section { margin-bottom: 74px; }
+.footer {
+  padding: 17px 8.5%;
+  border-top: 1px solid #edf0ef;
+  color: #99a8a3;
+  font-size: 12px;
+  text-align: right;
+}
+.footer p { margin: 0; }
 
-        p.profile-subtitle {
-            margin: 0;
-            font-size: 1.1rem;
-            color: #555;
-            font-weight: 300;
-        }
+@media (min-width: 1181px) {
+  .resume-page { min-height: 1440px; }
+  .hero { min-height: 262px; }
+}
 
-        /* --- Profile Section --- */
-        .profile-section {
-            margin-bottom: 30px;
-        }
+@media (max-width: 760px) {
+  body { background: var(--paper); }
+  .resume-page { display: flex; flex-direction: column; box-shadow: none; }
+  .sidebar { order: 2; }
+  .main-content { order: 1; }
+  .hero { min-height: 270px; padding: 36px 7%; }
+  .hero h1 { font-size: clamp(30px, 8vw, 44px); }
+  .print-button { position: static; margin-top: 18px; }
+  .contact-band { min-height: 190px; padding: 27px 7%; }
+  .main-sections { padding: 42px 7% 5px; }
+  .content-section { margin-bottom: 65px; }
+  .sidebar-top { height: 125px; }
+  .profile-photo { width: 180px; margin: 30px auto 0; }
+  .sidebar-content { padding: 35px 8% 48px; }
+  .short-rule { margin-bottom: 35px; }
+  .side-section { margin-bottom: 48px; }
+  .footer { text-align: center; }
+}
 
-        .profile-section h2 {
-            font-size: 1.6rem;
-            color: #007BFF;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 8px;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
+@media (max-width: 420px) {
+  .hero { min-height: 255px; }
+  .study-line, .university-line { font-size: 16px; }
+  .contact-list li { align-items: flex-start; font-size: 14px; }
+  .content-section h2, .side-section h2 { font-size: 23px; }
+}
 
-        .profile-section p {
-            font-size: 1rem;
-            color: #444;
-            margin: 0 0 10px 0;
-        }
-        
-        .profile-section p strong {
-            color: #111;
-            min-width: 120px; /* จัดให้หัวข้อ (เช่น "ชื่อ:") กว้างเท่าๆ กัน */
-            display: inline-block;
-        }
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .resume-page { width: 100%; max-width: none; min-height: 100vh; box-shadow: none; }
+  .print-button { display: none; }
+  .content-section { break-inside: avoid; }
+  a { text-decoration: none; }
+}
 
-        /* --- Skills List (Tags) --- */
-        ul.skills-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px; /* ระยะห่างระหว่างแท็ก */
-        }
-        
-        ul.skills-list li {
-            background-color: #ecf0f1;
-            color: #34495e;
-            padding: 6px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-        
-        /* --- Contact List --- */
-        ul.contact-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        ul.contact-list li {
-            font-size: 1rem;
-            margin-bottom: 12px;
-        }
-
-        ul.contact-list li strong {
-            color: #111;
-            min-width: 80px;
-            display: inline-block;
-        }
-
-        ul.contact-list a {
-            color: #007BFF;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        ul.contact-list a:hover {
-            text-decoration: underline;
-        }
-
-    </style>
+  </style>
 </head>
 <body>
+  <div class="resume-page">
+    <aside class="sidebar" aria-label="ประวัติส่วนตัวและการศึกษา">
+      <div class="sidebar-top" aria-hidden="true"></div>
 
-<div class="profile-container">
+      <div class="profile-photo">
+        <img src="profile.jpg" alt="รูปถ่ายประจำตัว">
+      </div>
 
-    <div class="profile-header">
-        <img src="top.jpg" alt="รูปโปรไฟล์" class="profile-img">
-        <h1 class="profile-name">ธันวา พะเนตรัมย์ (ท๊อป)</h1>
-        <p class="profile-subtitle">นักศึกษาสาขาวิทยาการคอมพิวเตอร์ | มหาวิทยาลัยราชภัฏอุดรธานี</p>
-    </div>
+      <div class="sidebar-content">
+        <div class="short-rule"></div>
 
-    <div class="profile-section">
-        <h2>ข้อมูลส่วนตัว</h2>
-        <p><strong>ชื่อเต็ม:</strong> นาย ธันวา พะเนตรัมย์ (Thanwa Phanetram)</p>
-        <p><strong>อายุ:</strong> 20 ปี</p>
-        <p><strong>การศึกษา:</strong> นักศึกษาปีที่ 2</p>
-        <p><strong>รหัสนักศึกษา:</strong> 67040249101</p>
-        <p><strong>คณะ:</strong> วิทยาศาสตร์</p>
-        <p><strong>มหาวิทยาลัย:</strong> ราชภัฏอุดรธานี</p>
-        <p><strong>ความสนใจ:</strong> Web Dev</p>
-    </div>
+        <section class="side-section">
+          <h2>ประวัติส่วนตัว</h2>
+          <dl class="personal-details">
+            <div><dt>ชื่อ:</dt><dd>นาย ธันวา พะเนตรัมย์</dd></div>
+            <div><dt>ชื่อเล่น:</dt><dd>ท๊อป</dd></div>
+            <div><dt>อายุ:</dt><dd>21 ปี</dd></div>
+            <div><dt>รหัสนักศึกษา:</dt><dd>123456789</dd></div>
+            <div><dt>คณะ:</dt><dd>วิทยาศาสตร์</dd></div>
+            <div><dt>มหาวิทยาลัย:</dt><dd>ราชภัฏอุดรธานี</dd></div>
+          </dl>
+        </section>
 
-    <div class="profile-section">
-        <h2>ทักษะ</h2>
-        <ul class="skills-list">
-            <li>ภาษา C</li>
-            <li>HTML</li>
-            <li>PHP</li>
-            <li>VS Code</li>
-            <li>Dev-C++</li>
-            <li>การแก้ปัญหา</li>
-            <li>การทำงานเป็นทีม</li>
-        </ul>
-    </div>
+        <section class="side-section">
+          <h2>ประวัติการศึกษา</h2>
+          <ul>
+            <li>โรงเรียนชุมชนบ้านผืออนุบาลศึกษาปีที่ 6</li>
+            <li>โรงเรียนผือพิทยา มัธยมศึกษาปีที่ 6</li>
+            <li>คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏอุดรธานี 2567–ปัจจุบัน</li>
+          </ul>
+        </section>
 
-    <div class="profile-section">
-        <h2>ผลงาน</h2>
-        <p>ยังไม่มีผลงาน</p>
-    </div>
+        <section class="side-section skills-section">
+          <h2>ทักษะ</h2>
+          <ul>
+            <li>สร้างเว็บไซต์ด้วยภาษา HTML, PHP, CSS</li>
+            <li>จัดการ Database ด้วย SQL</li>
+            <li>สร้าง Form Application ด้วยภาษา C#</li>
+          </ul>
+        </section>
+      </div>
+    </aside>
 
-    <div class="profile-section">
-        <h2>การศึกษาที่ผ่านมา</h2>
-        <p>โรงเรียนชุมชนบ้านถ่อน ประถมศึกษาปีที่ 6</p>
-        <p>โรงเรียนถ่อนวิทยา มัธยมศึกษาปีที่ 6</p>
-        <p>คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏอุดรธานี 2567-ปัจจุบัน</p>
-    </div>
-    
-    <div class="profile-section">
-        <h2>กิจกรรมและผลงานอื่นๆ</h2>
-        <p>ยังไม่มีกิจกรรมที่เกี่ยวข้อง</p>
-    </div>
+    <main class="main-content">
+      <header class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">RESUME / PORTFOLIO</p>
+          <h1>ธันวา&nbsp; พะเนตรัมย์</h1>
+          <p class="name-english">THANWA&nbsp; PHANETRAM</p>
+          <p class="study-line">นักศึกษาสาขาวิทยาการคอมพิวเตอร์</p>
+          <p class="university-line">มหาวิทยาลัยราชภัฏอุดรธานี</p>
+          <button class="print-button" id="printResume" type="button">
+            <span aria-hidden="true">▤</span> พิมพ์เรซูเม่ / บันทึก PDF
+          </button>
+        </div>
+      </header>
 
-    <div class="profile-section">
-        <h2>ติดต่อ</h2>
-        <ul class="contact-list">
-            <li><strong>Email:</strong> 67040249101@udru.ac.th</li>
-            <li><strong>GitHub:</strong> <a href="https://github.com/Top-Thanwa" target="_blank">Top-Thanwa</a></li>
-            <li><strong>Facebook:</strong> <a href="https://web.facebook.com/TopThanwa.t" target="_blank">ท๊อป ธันวา</a></li>
-            <li><strong>ที่อยู่:</strong> ต.บ้านถ่อน อ.ท่าบ่อ จ.หนองคาย</li>
-        </ul>
-    </div>
+      <section class="contact-band" id="contact">
+        <div class="content-inner">
+          <h2>ข้อมูลติดต่อ</h2>
+          <ul class="contact-list">
+            <li><span class="contact-icon" aria-hidden="true">✉</span><span>Email: <a href="67040249101@udru.ac.th">67040249101@udru.ac.th</a></span></li>
+            <li><span class="contact-icon">f</span>
+                <span>Facebook:
+                    <a href="https://www.facebook.com/TopThanwa.t" target="_blank" rel="noopener noreferrer">ท๊อป ธันวา</a>
+                </span>
+            <li><span class="contact-icon" aria-hidden="true">☎</span><span>เบอร์โทรศัพท์: <a href="tel:0616849425">061-684-9425</a></span></li>
+          </ul>
+        </div>
+      </section>
 
-</div>
+      <div class="main-sections">
+        <section class="content-section projects-section" id="projects">
+          <h2>ผลงาน</h2>
+          <p class="section-intro">โปรเจค/รายวิชา</p>
+          <ul class="project-list">
+            <li>
+                <a class="project-name" href="https://github.com/Top-Thanwa/WinFormsApp.Tour" target="_blank" rel="noopener noreferrer">WinFormsApp.Tour</a>
+                <span class="project-note">
+                    โปรแกรมจัดการข้อมูลการท่องเที่ยว
+                </span>
+            </li>
+            <li>
+                <a class="project-name" href="https://github.com/Top-Thanwa/WinFormsApp.MinimartMSI" target="_blank" rel="noopener noreferrer">WinFormsApp.MinimartMSI</a>
+                <span class="project-note">
+                    โปรแกรมจัดการร้านมินิมาร์ท
+                </span>
+            </li>
+          </ul>
+        </section>
 
+        <section class="content-section activities-section" id="activities">
+          <h2>กิจกรรม</h2>
+          <ul>
+            <li>การอบรมพัฒนาทักษะวิศวกรสังคมของนักศึกษาหอพักในการเฝ้าระวังและป้องกันเหตุฉุกเฉิน ปีการศึกษา 2567</li>
+            <li>กิจกรรมเปิดบ้านวิทยาศาสตร์ Open House</li>
+            <li>กิจกรรมรับน้องเข้าหอพัก 2568</li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <p>ขอบคุณที่เข้าชมประวัติและผลงานของฉัน</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+const printButton = document.getElementById('printResume');
+
+if (printButton) {
+  printButton.addEventListener('click', () => {
+    window.print();
+  });
+}
+
+  </script>
 </body>
 </html>
