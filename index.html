@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="เว็บไซต์แนะนำประวัติส่วนตัว ประวัติการศึกษา ทักษะ ผลงาน และกิจกรรม" />
-  <title>Resume | ธันวา พะเนตรัมย์</title>
+  <title>เรซูเม่ | ธันวา พะเนตรัมย์</title>
   <style>
 :root {
   --navy: #2e505a;
@@ -61,6 +61,7 @@ a { color: inherit; }
   background: linear-gradient(#ccecff 0%, #edfaff 72%, #d5ebf3 100%);
   box-shadow: 0 3px 8px rgba(0,0,0,.06);
 }
+
 .profile-photo img {
     width: 100%;
     height: 100%;
@@ -68,6 +69,7 @@ a { color: inherit; }
     object-position: center;
     display: block;
 }
+
 .photo-sky { position: absolute; inset: 0; }
 .cloud {
   position: absolute;
@@ -269,9 +271,9 @@ a { color: inherit; }
         <section class="side-section">
           <h2>ประวัติการศึกษา</h2>
           <ul>
-            <li>โรงเรียนชุมชนบ้านผืออนุบาลศึกษาปีที่ 6</li>
-            <li>โรงเรียนผือพิทยา มัธยมศึกษาปีที่ 6</li>
-            <li>คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏอุดรธานี 2567–ปัจจุบัน</li>
+            <li>โรงเรียนชุมชนบ้านถ่อน ประถมศึกษาปีที่ 6</li>
+            <li>โรงเรียนถ่อนวิทยา มัธยมศึกษาปีที่ 6</li>
+            <li>คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏอุดรธานี 2567-ปัจจุบัน</li>
           </ul>
         </section>
 
@@ -294,8 +296,8 @@ a { color: inherit; }
           <p class="name-english">THANWA&nbsp; PHANETRAM</p>
           <p class="study-line">นักศึกษาสาขาวิทยาการคอมพิวเตอร์</p>
           <p class="university-line">มหาวิทยาลัยราชภัฏอุดรธานี</p>
-          <button class="print-button" id="printResume" type="button">
-            <span aria-hidden="true">▤</span> พิมพ์เรซูเม่ / บันทึก PDF
+          <button class="print-button" id="language" type="button">
+            <a href="resume-en.html" lang="en" title="เปลี่ยนเป็นภาษาอังกฤษ">English</a>
           </button>
         </div>
       </header>
@@ -344,21 +346,7 @@ a { color: inherit; }
         </section>
       </div>
 
-      <footer class="footer">
-        <p>ขอบคุณที่เข้าชมประวัติและผลงานของฉัน</p>
-      </footer>
     </main>
   </div>
-
-  <script>
-const printButton = document.getElementById('printResume');
-
-if (printButton) {
-  printButton.addEventListener('click', () => {
-    window.print();
-  });
-}
-
-  </script>
 </body>
 </html>
